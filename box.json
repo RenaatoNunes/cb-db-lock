@@ -1,0 +1,12 @@
+{
+    "name": "cb-db-lock",
+    "version": "1.0.0",
+    "author": "Renato Nunes",
+    "location": "https://github.com/RenaatoNunes/cb-db-lock.git",
+    "type": "modules",
+    "slug": "cb-db-lock",
+    "shortDescription": "Distributed Database Locking for ColdBox in Clustered Environments",
+    "scripts": {},
+    "dependencies": {},
+    "devDependencies": {}
+}
