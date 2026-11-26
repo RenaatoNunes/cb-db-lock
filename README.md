@@ -5,7 +5,7 @@ Módulo ColdBox para controle de execução distribuída (Distributed Locking) v
 ## Instalação
 
 ```bash
-box install https://github.com/RenaatoNunes/cb-db-lock.git
+box install git+https://github.com/RenaatoNunes/cb-db-lock.git
 ```
 
 ## Configuração
@@ -29,10 +29,13 @@ Injete o serviço de lock e use `execute()` para garantir que a lógica do job s
 property name='lock' inject='LockService@cb-db-lock';
 
 public void function meuJobAgendado() {
-    lock.execute('NOME_UNICO_DO_JOB', function() {
-        // Sua lógica que deve rodar em apenas um pod por vez aqui
-        writeLog('Processando carga de dados...');
-    });
+    lock.execute(
+        jobName = 'NOME_UNICO_DO_JOB',
+        target = function() {
+            // Sua lógica que deve rodar em apenas um pod por vez aqui
+            writeLog('Processando carga de dados...');
+        }
+    );
 }
 ```
 
